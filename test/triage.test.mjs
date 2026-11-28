@@ -77,7 +77,6 @@ test("deadline aborts the provider even if it never settles", async (t) => {
   assert.equal(signal.aborted, true);
 });
 
-// Minimal DOM fixture: execute the actual client event handlers, without dependencies.
 function ui(request) {
   const elements = new Map();
   for (const selector of ["form", "#message", "button[type=submit]", "#status", "#topic", "#draft", "#result"]) {

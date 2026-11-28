@@ -13,7 +13,6 @@ function json(response, status, body) {
   response.end(JSON.stringify(body));
 }
 
-// AI output is untrusted: only explicitly validated fields reach the client.
 export function isValidResult(value) {
   return value !== null && typeof value === "object" && !Array.isArray(value)
     && topics.has(value.topic) && typeof value.draft === "string"
@@ -30,7 +29,6 @@ async function triage(text, provider) {
         controller.abort();
       }, 300);
     });
-    // The race bounds response time even if a provider ignores cancellation.
     const raw = await Promise.race([
       Promise.resolve().then(() => provider(text, { signal: controller.signal })),
       deadline,
